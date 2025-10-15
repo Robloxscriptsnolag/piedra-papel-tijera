@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piedra, Papel o Tijera</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+      text-align: center;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      margin-top: 40px;
+    }
+    .botones {
+      margin: 30px;
+    }
+    button {
+      font-size: 20px;
+      margin: 10px;
+      padding: 15px 25px;
+      border: none;
+      border-radius: 10px;
+      background-color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    button:hover {
+      background-color: #f1f1f1;
+      transform: scale(1.05);
+    }
+    .resultado {
+      font-size: 22px;
+      margin-top: 30px;
+    }
+    .bot-eleccion {
+      font-weight: bold;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <h1>✊ Piedra, ✋ Papel o ✌️ Tijera</h1>
+  <p>Juega contra el bot — elige tu opción:</p>
+
+  <div class="botones">
+    <button onclick="jugar('piedra')">✊ Piedra</button>
+    <button onclick="jugar('papel')">✋ Papel</button>
+    <button onclick="jugar('tijera')">✌️ Tijera</button>
+  </div>
+
+  <div class="resultado" id="resultado"></div>
+
+  <script>
+    const opciones = ["piedra", "papel", "tijera"];
+    let ultimaBot = null;
+
+    function elegirBot() {
+      let posibles = opciones.filter(op => op !== ultimaBot);
+      let eleccion = posibles[Math.floor(Math.random() * posibles.length)];
+      ultimaBot = eleccion;
+      return eleccion;
+    }
+
+    function jugar(eleccionJugador) {
+      const eleccionBot = elegirBot();
+      let resultado = "";
+
+      if (eleccionJugador === eleccionBot) {
+        resultado = "🤝 ¡Empate!";
+      } else if (
+        (eleccionJugador === "piedra" && eleccionBot === "tijera") ||
+        (eleccionJugador === "papel" && eleccionBot === "piedra") ||
+        (eleccionJugador === "tijera" && eleccionBot === "papel")
+      ) {
+        resultado = "🎉 ¡Ganaste!";
+      } else {
+        resultado = "😢 Perdiste.";
+      }
+
+      document.getElementById("resultado").innerHTML = `
+        Tú elegiste: <b>${eleccionJugador}</b><br>
+        El bot eligió: <b class="bot-eleccion">${eleccionBot}</b><br><br>
+        <span>${resultado}</span>
+      `;
+    }
+  </script>
+</body>
+</html>
